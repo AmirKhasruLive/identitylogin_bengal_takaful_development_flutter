@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 import '../../../ profile/presentation/widgets/profile_avatar.dart';
 import '../../../../core/utils/app_language.dart';
 import '../../../auth/data/auth_service.dart';
-import '../../../auth/presentation/pages/login_page.dart';
+import '../../../auth/presentation/pages/identity_login_page.dart';
 import 'language_page.dart';
-
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -31,7 +29,9 @@ class _SettingsPageState extends State<SettingsPage> {
     await AuthService.logout();
     Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (_) => const LoginPage()),
+      MaterialPageRoute(
+        builder: (_) => const IdentityLoginPage(),
+      ),
           (_) => false,
     );
   }
@@ -86,7 +86,9 @@ class _SettingsPageState extends State<SettingsPage> {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const LanguagePage()),
+                MaterialPageRoute(
+                  builder: (_) => const LanguagePage(),
+                ),
               );
             },
           ),

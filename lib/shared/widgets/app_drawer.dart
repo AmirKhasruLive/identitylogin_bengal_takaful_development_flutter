@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/utils/app_language.dart';
 import '../../features/auth/data/auth_service.dart';
-import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/identity_login_page.dart';
 import '../../features/info/presentation/pages/about_us_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 
@@ -114,32 +114,22 @@ class AppDrawer extends StatelessWidget {
             const Spacer(),
             const Divider(height: 1),
 
-            FutureBuilder<bool>(
-              future: AuthService.isLoggedIn(),
-              builder: (context, snap) {
-                final loggedIn = snap.data ?? false;
+            // UPDATED LOGOUT (ALWAYS LOGOUT → IdentityLoginPage)
+            _item(
+              context,
+              icon: Icons.logout,
+              title: strings["logout"]!,
+              onTap: () async {
+                Navigator.pop(context);
 
-                return _item(
+                await AuthService.logout();
+
+                Navigator.pushAndRemoveUntil(
                   context,
-                  icon: loggedIn ? Icons.logout : Icons.login,
-                  title: loggedIn
-                      ? strings["logout"]!
-                      : strings["login"]!,
-                  onTap: () async {
-                    Navigator.pop(context);
-
-                    if (loggedIn) {
-                      await AuthService.logout();
-                    }
-
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const LoginPage(),
-                      ),
-                          (_) => false,
-                    );
-                  },
+                  MaterialPageRoute(
+                    builder: (_) => const IdentityLoginPage(),
+                  ),
+                      (_) => false,
                 );
               },
             ),
